@@ -1,9 +1,9 @@
 import SectionHeading from './SectionHeading'
 
 const skillGroups = [
-  { category: 'Frontend',  items: ['React', 'Vue', 'Tailwind CSS', 'HTML', 'CSS'] },
-  { category: 'Backend',   items: ['Laravel', 'PHP', 'Node.js', 'REST APIs'] },
-  { category: 'Database',  items: ['MySQL', 'PostgreSQL', 'Query Optimization'] },
+  { category: 'Frontend',  items: ['React', 'Next.js', 'TypeScript', 'Vue', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { category: 'Backend',   items: ['Laravel', 'PHP', 'Node.js', 'Express.js', 'REST APIs', 'JWT', 'Zod'] },
+  { category: 'Database',  items: ['MySQL', 'PostgreSQL', 'Prisma ORM', 'Query Optimization'] },
   { category: 'Tools',     items: ['Docker', 'Git', 'GitHub Actions', 'Linux'] },
   { category: 'ML / Data', items: ['Python', 'Pandas', 'scikit-learn'] },
 ]

@@ -5,6 +5,8 @@ import Contact from './components/Contact'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
+import StarField from './components/StarField'
+import TechOrbit from './components/TechOrbit'
 import WhatICanDo from './components/WhatICanDo'
 
 const NAV = ['Home', 'About', 'Projects', 'Contact']
@@ -125,27 +127,38 @@ export default function App() {
       </header>
 
       {/* Page content */}
-      <main className="mx-auto max-w-5xl px-6 pt-28">
-        <div className={`border-b ${divider}`}>
-          <div id="home" className="py-24"><Hero dark={dark} /></div>
-        </div>
-        <div className={`border-b ${divider}`}>
-          <div id="about" className="py-20"><About dark={dark} /></div>
-        </div>
-        <div className={`border-b ${divider}`}>
-          <div id="projects" className="py-20"><Projects dark={dark} /></div>
-        </div>
-        <div className={`border-b ${divider}`}>
-          <div id="what-i-can-do" className="py-20"><WhatICanDo dark={dark} /></div>
-        </div>
-        <div className={`border-b ${divider}`}>
-          <div id="technologies" className="py-20"><Skills dark={dark} /></div>
-        </div>
-        <div className={`border-b ${divider}`}>
-          <div id="blog" className="py-20"><Blog dark={dark} /></div>
-        </div>
-        <div className="py-20">
-          <div id="contact"><Contact dark={dark} /></div>
+      <main>
+        <section id="home" className="relative overflow-hidden pt-28">
+          <StarField dark={dark} />
+          <div className="relative z-10 mx-auto max-w-5xl px-6">
+            <div className={`relative border-b py-28 ${divider}`}>
+              <TechOrbit dark={dark} />
+              <div className="relative z-10">
+                <Hero dark={dark} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-5xl px-6">
+          <div className={`border-b ${divider}`}>
+            <div id="about" className="py-20"><About dark={dark} /></div>
+          </div>
+          <div className={`border-b ${divider}`}>
+            <div id="projects" className="py-20"><Projects dark={dark} /></div>
+          </div>
+          <div className={`border-b ${divider}`}>
+            <div id="what-i-can-do" className="py-20"><WhatICanDo dark={dark} /></div>
+          </div>
+          <div className={`border-b ${divider}`}>
+            <div id="technologies" className="py-20"><Skills dark={dark} /></div>
+          </div>
+          <div className={`border-b ${divider}`}>
+            <div id="blog" className="py-20"><Blog dark={dark} /></div>
+          </div>
+          <div className="py-20">
+            <div id="contact"><Contact dark={dark} /></div>
+          </div>
         </div>
       </main>
 

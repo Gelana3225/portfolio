@@ -41,6 +41,24 @@ html, body, #root { min-height: 100%; margin: 0; }
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-6px); }
 }
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--star-min, 0.25); transform: scale(0.85); }
+  50%      { opacity: var(--star-max, 1);    transform: scale(1.15); }
+}
+@keyframes shootingStar {
+  0%   { transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.4); opacity: 0; }
+  6%   { opacity: 0.9; }
+  18%  { transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(1); opacity: 0; }
+  100% { transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(1); opacity: 0; }
+}
 
 .anim-fade-up   { animation: fadeUp    700ms cubic-bezier(0.22,1,0.36,1) both; }
 .anim-fade-in   { animation: fadeIn    600ms ease both; }
@@ -49,6 +67,34 @@ html, body, #root { min-height: 100%; margin: 0; }
 .anim-line      { animation: lineGrow  800ms cubic-bezier(0.22,1,0.36,1) both; transform-origin: left; }
 .anim-float     { animation: float 4s ease-in-out infinite; }
 .cursor-blink   { animation: blink 1s step-end infinite; }
+
+.orbit-shell {
+  --orbit-r: 140px;
+}
+@media (min-width: 768px) {
+  .orbit-shell {
+    --orbit-r: 240px;
+  }
+}
+@media (min-width: 1024px) {
+  .orbit-shell {
+    --orbit-r: 295px;
+  }
+}
+.orbit-ring {
+  animation: orbitSpin 50s linear infinite;
+}
+.orbit-item {
+  animation: orbitCounterSpin 50s linear infinite;
+}
+.star-twinkle {
+  animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+.shooting-star {
+  animation: shootingStar var(--shoot-dur, 12s) ease-in-out infinite;
+  animation-delay: var(--shoot-delay, 2s);
+}
 
 /* stagger helpers */
 .d-100  { animation-delay: 100ms; }
@@ -63,5 +109,14 @@ html, body, #root { min-height: 100%; margin: 0; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .orbit-ring,
+  .orbit-item,
+  .star-twinkle {
+    animation: none !important;
+  }
+  .shooting-star {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

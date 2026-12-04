@@ -21,8 +21,10 @@ export default function Hero({ dark, photo }) {
       if (displayed.length > 0) {
         timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35)
       } else {
-        setRoleIdx(i => (i + 1) % ROLES.length)
-        setTyping(true)
+        timeout = setTimeout(() => {
+          setRoleIdx(i => (i + 1) % ROLES.length)
+          setTyping(true)
+        }, 250)
       }
     }
     return () => clearTimeout(timeout)
@@ -98,8 +100,6 @@ export default function Hero({ dark, photo }) {
             alt="Profile photo"
             className="h-full w-full object-cover"
           />
-          {/* Overlay hint when no photo */}
-          
         </div>
       </div>
 

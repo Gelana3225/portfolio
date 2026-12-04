@@ -6,7 +6,11 @@ export default function About({ dark }) {
     ? 'border-white/15 text-white/60'
     : 'border-black/15 text-black/55'
 
-  const tags = ['Laravel', 'PHP', 'React', 'Node.js', 'Python', 'MySQL', 'PostgreSQL', 'Docker']
+  const tags = [
+    'Laravel', 'PHP', 'React', 'Next.js', 'TypeScript',
+    'Node.js', 'Express.js', 'Prisma', 'MySQL', 'PostgreSQL',
+    'Tailwind CSS', 'Docker', 'Python',
+  ]
 
   return (
     <section>
